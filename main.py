@@ -17,6 +17,10 @@ ENTRY = (
     "Wrong if ETH closes above $1,472."
 )
 
+# Kit gate: entry must be 1-240 UTF-8 chars. Guard the bound at runtime
+# so a future wording change can never silently breach it.
+assert 1 <= len(ENTRY.encode("utf-8")) <= 240, "entry over 240-char gate"
+
 
 def main():
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
